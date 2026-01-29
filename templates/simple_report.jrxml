@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="SimpleReport" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a1234567-1234-1234-1234-123456789abc">
+    <parameter name="reportTitle" class="java.lang.String">
+        <defaultValueExpression><![CDATA["Simple Report"]]></defaultValueExpression>
+    </parameter>
+    <field name="name" class="java.lang.String"/>
+    <field name="value" class="java.lang.String"/>
+    <field name="description" class="java.lang.String"/>
+    <title height="60">
+        <element kind="textField" x="0" y="0" width="555" height="40" fontSize="20.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+            <expression><![CDATA[$P{reportTitle}]]></expression>
+        </element>
+    </title>
+    <columnHeader height="30">
+        <element kind="staticText" x="0" y="0" width="185" height="30" mode="Opaque" backcolor="#CCCCCC" bold="true" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[Name]]></text>
+        </element>
+        <element kind="staticText" x="185" y="0" width="185" height="30" mode="Opaque" backcolor="#CCCCCC" bold="true" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[Value]]></text>
+        </element>
+        <element kind="staticText" x="370" y="0" width="185" height="30" mode="Opaque" backcolor="#CCCCCC" bold="true" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[Description]]></text>
+        </element>
+    </columnHeader>
+    <detail>
+        <band height="25">
+            <element kind="textField" x="0" y="0" width="185" height="25" hTextAlign="Center" vTextAlign="Middle">
+                <expression><![CDATA[$F{name}]]></expression>
+            </element>
+            <element kind="textField" x="185" y="0" width="185" height="25" hTextAlign="Center" vTextAlign="Middle">
+                <expression><![CDATA[$F{value}]]></expression>
+            </element>
+            <element kind="textField" x="370" y="0" width="185" height="25" hTextAlign="Center" vTextAlign="Middle">
+                <expression><![CDATA[$F{description}]]></expression>
+            </element>
+        </band>
+    </detail>
+    <pageFooter height="30">
+        <element kind="textField" x="0" y="10" width="277" height="20">
+            <expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+        </element>
+    </pageFooter>
+</jasperReport>

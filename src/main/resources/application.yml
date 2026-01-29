@@ -1,0 +1,31 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: jasper-report-service
+  
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+  jackson:
+    serialization:
+      indent_output: true
+    default-property-inclusion: non_null
+
+logging:
+  level:
+    root: INFO
+    com.jasper: DEBUG
+    net.sf.jasperreports: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
